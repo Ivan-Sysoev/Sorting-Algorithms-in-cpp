@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 
-std::vector<int> merge(std::vector<int> v1, std::vector<int> v2);
+std::vector<int> merge(const std::vector<int> &v1, const std::vector<int> &v2);
 std::vector<int> sorted(std::vector<int> &v);
 
 int main(int argc, char* argv[]) {
@@ -36,7 +36,7 @@ std::vector<int> sorted(std::vector<int> &v) {
     return merge(sorted(v1), sorted(v2));
 }
 
-std::vector<int> merge(std::vector<int> v1, std::vector<int> v2) {
+std::vector<int> merge(const std::vector<int> &v1, const std::vector<int> &v2) {
     int i = 0;
     int j = 0;
     std::vector<int> res;
