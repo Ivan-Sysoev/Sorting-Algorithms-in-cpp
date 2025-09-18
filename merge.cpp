@@ -1,77 +1,87 @@
 #include <iostream>
 #include <vector>
 
-int* merge(int n, int m, int arr1[], int arr2[]);
-int* sorting(int n, int arr[]);
+std::vector<int> merge(int n, int m, std::vector<int> arr1, std::vector<int> arr2);
+std::vector<int> sorting(int n, std::vector<int> arr);
 
 int main(int argc, char** argv) {
     int n = 7;
-    int m = 3;
+    // int m = 3;
 
-    int array[] = {1, 15, 53, 3, 12, 5, -10};
-    int list[] = {1, 2, 3};
+    std::vector <int> array = {1, 15, 53, 3, 12, 5, -10};
+    // std::vector <int> list = {1, 2, 3};
     
-    int* answer = sorting(n, array);
+    std::vector<int> answer = sorting(7, array);
 
-    for (int i = 0; i < n; i++) {
-        std::cout << array[i] << ' ';
+    for (int elem : answer) {
+        std::cout << elem << ' ';
     }
 
     std::cout << std::endl;
 
-    delete[] answer;
-
     return 0;
 }
 
-int* sorting(int n, int arr[]) {
+std::vector<int> sorting(int n, std::vector<int> arr) {
     if (n < 2) {
         return arr;
     }
 
     int mid = n / 2;
-    int arr1[mid + 1];
-    int arr2[mid + 1];
+    // int arr1[mid + 1];
+    // int arr2[mid + 1];
+
+    std::vector<int> arr1;
+    std::vector<int> arr2;
 
     int i = 0;
-    int j = 0;
+    // int j = 0;
 
     while (i < mid) {
-        arr1[i] = arr[i];
-        i++;
+        arr1.push_back(arr[i++]);
     }
 
     while (i < n) {
-        arr2[j++] = arr[i++];
+        arr2.push_back(arr[i++]);
     }
 
-    return merge(mid, j, sorting(mid, arr1), sorting(j, arr2));
+    // for (int elem : arr1) {
+    //     std::cout << elem << ' ';
+    // }
+    // std::cout << std::endl;
+
+    // for (int elem : arr2) {
+    //     std::cout << elem << ' ';
+    // }
+
+    // std::cout << std::endl;
+    // return {1, 0};
+
+    return merge(mid, n-mid, sorting(mid, arr1), sorting(n-mid, arr2));
 }
 
-int* merge(int n, int m, int arr1[], int arr2[]) {
-    int result[n+m];
+std::vector<int> merge(int n, int m, std::vector<int> arr1, std::vector<int> arr2) {
+    std::vector<int> result;
     int i = 0;
     int j = 0;
-    int k = 0;
 
     while (i < n && j < m) {
         if (arr1[i] < arr2[j]) {
-            result[k++] = arr1[i];
+            result.push_back(arr1[i]);
             i++;
         } else {
-            result[k++] = arr2[j];
+            result.push_back(arr2[j]);
             j++;
         }
     }
     
-    k = 0;
     while (i < n) {
-        result[k++] = arr1[i];
+        result.push_back(arr1[i]);
         i++;
     }
 
     while (j < m) {
-        result[k++] = arr2[j];
+        result.push_back(arr2[j]);
         j++;
     }
     
