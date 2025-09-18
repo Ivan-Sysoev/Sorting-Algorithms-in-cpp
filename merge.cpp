@@ -1,80 +1,56 @@
 #include <iostream>
 #include <vector>
 
-std::vector<int> merge(int n, int m, std::vector<int> arr1, std::vector<int> arr2);
-std::vector<int> sorting(int n, std::vector<int> arr);
+std::vector<int> merge(std::vector<int> v1, std::vector<int> v2);
+std::vector<int> sorted(std::vector<int> &v);
 
-int main(int argc, char** argv) {
+int main(int argc, char* argv[]) {
     int n;
     std::cin >> n;
     
     std::vector<int> array;
 
     // Input
-    for (int i = 0; i < n; i++) {
-        int elem;
-        std::cin >> elem;
-        array.push_back(elem);
-    }
+    for (int i = 0; i < n; i++) std::cin >> array[i];
 
     // Merge sort
-    std::vector<int> answer = sorting(n, array);
+    std::vector<int> answer = sorted(array);
 
     // Print sorted array
-    for (int elem : answer) {
-        std::cout << elem << ' ';
-    }
-
+    for (int elem : answer) std::cout << elem << ' ';
     std::cout << std::endl;
-
+    
     return 0;
 }
 
-std::vector<int> sorting(int n, std::vector<int> arr) {
+std::vector<int> sorted(std::vector<int> &v) {
+    int n = v.size();
     if (n < 2) {
-        return arr;
+        return v;
     }
-
+    
     int mid = n / 2;
-    std::vector<int> arr1(arr.begin(), arr.begin() + mid);
-    std::vector<int> arr2(arr.begin() + mid, arr.end());
-
-    // int i = 0;
-    // while (i < mid) {
-    //     arr1.push_back(arr[i++]);
-    // }
-
-    // while (i < n) {
-    //     arr2.push_back(arr[i++]);
-    // }
-
-    return merge(mid, n-mid, sorting(mid, arr1), sorting(n-mid, arr2));
+    std::vector<int> v1(v.begin(), v.begin() + mid);
+    std::vector<int> v2(v.begin() + mid, v.end());
+    
+    return merge(sorted(v1), sorted(v2));
 }
 
-std::vector<int> merge(int n, int m, std::vector<int> arr1, std::vector<int> arr2) {
-    std::vector<int> result;
+std::vector<int> merge(std::vector<int> v1, std::vector<int> v2) {
     int i = 0;
     int j = 0;
-
-    while (i < n && j < m) {
-        if (arr1[i] < arr2[j]) {
-            result.push_back(arr1[i]);
-            i++;
+    std::vector<int> res;
+    
+    while (i < v1.size() && j < v2.size()) {
+        if (v1[i] < v2[j]) {
+            res.push_back(v1[i++]);
         } else {
-            result.push_back(arr2[j]);
-            j++;
+            res.push_back(v2[j++]);
         }
     }
-    
-    while (i < n) {
-        result.push_back(arr1[i]);
-        i++;
-    }
 
-    while (j < m) {
-        result.push_back(arr2[j]);
-        j++;
-    }
-    
-    return result;
+    while (i < v1.size()) res.push_back(v1[i++]);
+    while (j < v2.size()) res.push_back(v2[j++]);
+
+    return res;
 }
